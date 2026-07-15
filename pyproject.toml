@@ -1,0 +1,31 @@
+[project]
+name = "hotel-management-saas"
+version = "0.1.0"
+description = "Enterprise-grade hotel management SaaS platform"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2.0",
+    "alembic",
+    "psycopg[binary]",
+    "asyncpg",
+    "pydantic>=2.0",
+    "pydantic-settings",
+    "email-validator",
+    "python-jose[cryptography]",
+    "bcrypt",
+    "pytest",
+    "pytest-asyncio"
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "."}
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+exclude = ["docker*", "migrations*", "tests*"]

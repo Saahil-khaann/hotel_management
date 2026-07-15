@@ -1,0 +1,46 @@
+services:
+  web:
+    build: .
+    container_name: hotel_management_web
+    env_file:
+      - .env
+    environment:
+      - database_user=${POSTGRES_USER}
+      - database_password=${POSTGRES_PASSWORD}
+      - database_name=${POSTGRES_DB}
+      - pgadmin_email=${PGADMIN_EMAIL}
+      - pgadmin_password=${PGADMIN_PASSWORD}
+      - secret_key=${SECRET_KEY}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - .:/app
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
+  db:
+    image: postgres:16
+    container_name: hotel_management_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: hotel_management_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD}
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+
+volumes:
+  postgres_data:

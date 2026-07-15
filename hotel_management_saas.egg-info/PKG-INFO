@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: hotel-management-saas
+Version: 0.1.0
+Summary: Enterprise-grade hotel management SaaS platform
+Requires-Python: >=3.12
+Requires-Dist: fastapi
+Requires-Dist: uvicorn[standard]
+Requires-Dist: sqlalchemy>=2.0
+Requires-Dist: alembic
+Requires-Dist: psycopg[binary]
+Requires-Dist: pydantic>=2.0
+Requires-Dist: python-jose[cryptography]
+Requires-Dist: pytest
+Requires-Dist: pytest-asyncio
